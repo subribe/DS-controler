@@ -1,0 +1,105 @@
+DS-controler 1.0.0-rc1 | ESP32-C3 SuperMini
+Arduino CLI 1.6.1 | esp32 3.3.7 | OneWire 2.3.8 | ArduinoJson 6.21.5
+Polecenie do powtórzenia z katalogu projektu po instalacji zależności
+arduino-cli compile --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc,PartitionScheme=huge_app,FlashMode=dio --export-binaries DS_controler
+
+Sketch uses 1355661 bytes (43%) of program storage space. Maximum is 3145728 bytes.
+Global variables use 77892 bytes (23%) of dynamic memory, leaving 249788 bytes for local variables. Maximum is 327680 bytes.
+
+Test panelu z symulowanym HTTP w Chromium
+- 7 zakładek przy 360 i 1024 px, brak poziomego przewijania dokumentu
+- 50 wierszy sond, filtr nazwy, formularz zapisu na pozycji nr 50
+- ograniczenie listy ADC do GPIO 0/1/3, zapis ADC 1 na GPIO1
+- wykluczenie zajętego GPIO5 z listy dodatkowej magistrali
+- widok konfiguracji hotspotu
+
+W obrazie 4 MiB porównano binarnie fragmenty z plikami wynikowymi kompilacji
+0x0000 bootloader | 0x8000 partycje | 0x10000 aplikacja
+Potwierdzono obecność pełnej treści panelu w obrazie.
+Nie testowano połączeń sprzętowych, MQTT, HA ani pracy pod obciążeniem na fizycznym ESP.
+
+esptool v5.1.0
+Image size: 18672 bytes
+
+ESP32C3 Image Header
+====================
+Image version: 1
+Entry point: 0x403cbf10
+Segments: 3
+Flash size: 4MB
+Flash freq: 80m
+Flash mode: DIO
+
+ESP32C3 Extended Image Header
+=============================
+WP pin: 0xee (disabled)
+Flash pins drive settings: clk_drv: 0x0, q_drv: 0x0, d_drv: 0x0, cs0_drv: 0x0, hd_drv: 0x0, wp_drv: 0x0
+Chip ID: 5 (ESP32-C3)
+Minimal chip revision: v0.0, (legacy min_rev = 0)
+Maximal chip revision: v655.35
+
+Segments Information
+====================
+Segment   Length   Load addr   File offs  Memory types
+-------  -------  ----------  ----------  ------------
+      0  0x01010  0x3fcd5820  0x00000018  DRAM, BYTE_ACCESSIBLE
+      1  0x009f4  0x403cbf10  0x00001030  IRAM
+      2  0x02e94  0x403ce710  0x00001a2c  IRAM
+
+ESP32C3 Image Footer
+====================
+Checksum: 0x9c (valid)
+Validation hash: 258e7c469a71505504b1a8f0c9aa20382df5c5ad3d0e3994b35b3b780fb94443 (valid)
+
+Bootloader Information
+======================
+Bootloader version: 1
+ESP-IDF: v5.5.2-729-g87912cd291
+Compile time: Feb 11 2026 20:14:10
+esptool v5.1.0
+Image size: 1355808 bytes
+
+ESP32C3 Image Header
+====================
+Image version: 1
+Entry point: 0x403809f2
+Segments: 6
+Flash size: 4MB
+Flash freq: 80m
+Flash mode: DIO
+
+ESP32C3 Extended Image Header
+=============================
+WP pin: 0xee (disabled)
+Flash pins drive settings: clk_drv: 0x0, q_drv: 0x0, d_drv: 0x0, cs0_drv: 0x0, hd_drv: 0x0, wp_drv: 0x0
+Chip ID: 5 (ESP32-C3)
+Minimal chip revision: v0.0, (legacy min_rev = 0)
+Maximal chip revision: v655.35
+
+Segments Information
+====================
+Segment   Length   Load addr   File offs  Memory types
+-------  -------  ----------  ----------  ------------
+      0  0x39508  0x3c100020  0x00000018  DROM
+      1  0x06ae8  0x3fc8fe00  0x00039528  DRAM, BYTE_ACCESSIBLE
+      2  0xf7b04  0x42000020  0x00040018  IROM
+      3  0x037fc  0x3fc968e8  0x00137b24  DRAM, BYTE_ACCESSIBLE
+      4  0x0fca0  0x40380000  0x0013b328  IRAM
+      5  0x00020  0x50000000  0x0014afd0  RTC_IRAM, RTC_DRAM
+
+ESP32C3 Image Footer
+====================
+Checksum: 0x9f (valid)
+Validation hash: cdf29f896fa1879b7df4c66ef7ce61060b8fa3d32a9fda460c2b3a2939a8ea91 (valid)
+
+Application Information
+=======================
+Project name: arduino-lib-builder
+App version: 8cabf2c
+Compile time: Feb 11 2026 19:57:14
+ELF file SHA256: 6a87be18bf002c3fa9a980a05399fc092bad2c713132c92597ddbe82666b7151
+ESP-IDF: v5.5.2-729-g87912cd291
+Minimal eFuse block revision: 0.0
+Maximal eFuse block revision: 1.99
+MMU page size: 64 KB
+Secure version: 0
